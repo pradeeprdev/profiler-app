@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default function CardPage({ params }: Props) {
   return (
     <div className="min-h-screen flex items-center justify-center">
-      <h2 className="text-2xl font-semibold">This is {params.username}'s card</h2>
+      <h2 className="text-2xl font-semibold">This is {params.username}&#39;s card</h2>
     </div>
   );
 }

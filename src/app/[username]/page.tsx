@@ -9,7 +9,7 @@ type Props = {
   export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: `${params.username}'s Portfolio`,
-      description: `Welcome to ${params.username}'s portfolio`,
+      description: `Welcome to ${params.username}&#39;s portfolio`,
     };
   }
   
