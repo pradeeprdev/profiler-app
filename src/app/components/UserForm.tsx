@@ -31,7 +31,7 @@ export default function UserForm() {
         setEmail('');
       }
     } catch (error) {
-      setMessage('Failed to create user');
+      setMessage(`Failed to create user error ${error}`);
     } finally {
       setLoading(false);
     }
