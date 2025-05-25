@@ -4,9 +4,9 @@ import User from '@/app/lib/models/User';
 import bcrypt from 'bcryptjs';
 
 export async function POST(req: NextRequest) {
-  const { firstName, email, password } = await req.json();
+  const { name, email } = await req.json();
 
-  if (!firstName || !email || !password) {
+  if (!name || !email) {
     return NextResponse.json({ error: 'Missing fields' }, { status: 400 });
   }
 
@@ -18,11 +18,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Email already in use' }, { status: 400 });
   }
 
-  // Hash password
-  const hashedPassword = await bcrypt.hash(password, 10);
-
   // Create user
-  const user = new User({ name, email, password: hashedPassword });
+  const user = new User({ name, email });
   await user.save();
 
   return NextResponse.json({ message: 'User registered successfully' });
