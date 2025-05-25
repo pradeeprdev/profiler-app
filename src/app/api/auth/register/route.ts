@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import connectToDB from '@/app/lib/mongodb';
 import User from '@/app/lib/models/User';
-import bcrypt from 'bcryptjs';
 
 export async function POST(req: NextRequest) {
   const { name, email } = await req.json();
