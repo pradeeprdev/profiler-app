@@ -1,24 +1,31 @@
+// src/app/card/[username]/page.tsx
 import { Metadata } from 'next';
 
 type Props = {
-    params: {
-      username: string;
-    };
+  params: {
+    username: string;
   };
+};
 
-  export async function generateMetadata({ params }: Props): Promise<Metadata> {
-    return {
-      title: `${params.username}'s Portfolio`,
-      description: `Welcome to ${params.username}'s portfolio`,
-    };
-  }
-  
-  export default function ResumePage({ params }: Props) {
-    return (
-      <section className="p-6">
-        <h2 className="text-xl">Resume of {params.username}</h2>
-        {/* Render resume info */}
-      </section>
-    );
-  }
-  
+// Enable dynamic rendering
+export const dynamic = 'force-dynamic';
+
+// Optional: Dynamic metadata
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return {
+    title: `${params.username}'s Card`,
+    description: `Welcome to ${params.username}'s card`,
+  };
+}
+
+export default function CardPage({ params }: Props) {
+  const { username } = params;
+
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      <h2 className="text-2xl font-semibold">
+        This is {username}&apos;s card
+      </h2>
+    </div>
+  );
+}
