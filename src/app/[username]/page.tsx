@@ -1,5 +1,6 @@
 // src/app/card/[username]/page.tsx
 import { Metadata } from 'next';
+import PortFolioPage from '../components/Portfolio';
 
 type Props = {
   params: {
@@ -24,7 +25,8 @@ export default function CardPage({ params }: Props) {
   return (
     <div className="min-h-screen flex items-center justify-center">
       <h2 className="text-2xl font-semibold">
-        This is {username}&apos;s portfolio
+        {/* This is {username}&apos;s portfolio */}
+        <PortFolioPage />
       </h2>
     </div>
   );
