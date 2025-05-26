@@ -42,10 +42,10 @@ export const servicieItems = [
     {icon: "design", title: "Graphic Design"},
 ]
 
-interface SkillItem {
-    name: string;
-    rating: number;
-}
+// interface SkillItem {
+//     name: string;
+//     rating: number;
+// }
   
 export const skillItems = [
     {name: "React JS", rating: "8"},
