@@ -25,7 +25,7 @@ export default function CardPage({ params }: Props) {
   return (
     <div className="min-h-screen flex items-center justify-center">
       <h2 className="text-2xl font-semibold">
-        {/* This is {username}&apos;s portfolio */}
+        This is {username}&apos;s portfolio
         <Template1 />
       </h2>
     </div>

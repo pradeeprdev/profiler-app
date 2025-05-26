@@ -33,7 +33,7 @@ const Contact: React.FC = () => {
     setIsSending(true);
     setError('');
 
-    const { name, email, subject, message } = formData;
+    // const { name, email, subject, message } = formData;
 
     try {
     //   await emailjs.send(

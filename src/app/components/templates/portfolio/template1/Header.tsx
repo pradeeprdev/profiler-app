@@ -25,7 +25,7 @@ const Header = () => {
             {/* Mobile Menu */}
             <div 
                 className='flex md:hidden text-secondary items-center cursor-pointer'
-                onClick={(e)=>setMobileMenu(!mobileMenu)}
+                onClick={()=>setMobileMenu(!mobileMenu)}
             >
                 <MenuIcon />  
                 Menu
