@@ -1,7 +1,7 @@
 "use client";
 
 import React from 'react'
-import { resumeItems } from '../Data/data'
+import { resumeItems } from './Data/data'
 
 const Resume = () => {
     const handleDownload = () => {

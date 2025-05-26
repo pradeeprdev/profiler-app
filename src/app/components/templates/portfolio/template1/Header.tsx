@@ -1,7 +1,7 @@
 "use client"    
 
 import React, { useState } from 'react'
-import { navItems } from '../Data/data' // Adjust the path as per your project structure
+import { navItems } from './Data/data' // Adjust the path as per your project structure
 import MenuIcon from '@mui/icons-material/Menu';
 
 const Header = () => {

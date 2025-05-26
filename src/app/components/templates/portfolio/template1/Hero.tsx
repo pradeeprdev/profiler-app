@@ -1,6 +1,6 @@
 import React from 'react'
 import Image from 'next/image';
-import HeroImage from '../../../public/Hero.png'
+import HeroImage from './assets/Hero.png'
 
 const Hero = () => {
   return (

@@ -2,8 +2,8 @@
 
 import Image from 'next/image';
 import React, { useState } from 'react';
-import HeroImage from '../../../public/Hero.png';
-import { contactItems } from '../Data/data'; // Adjust path as per your project
+import HeroImage from './assets/Hero.png';
+import { contactItems } from './Data/data'; // Adjust path as per your project
 // import emailjs from '@emailjs/browser';
 
 const Contact: React.FC = () => {

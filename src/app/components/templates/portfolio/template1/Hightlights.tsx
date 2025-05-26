@@ -1,7 +1,7 @@
 import React from 'react'
 import Image from 'next/image';
-import highlightBg from '../../../public/highlight.avif'
-import { highlightItems } from '../Data/data';
+import highlightBg from './assets/highlight.avif'
+import { highlightItems } from './Data/data';
 
 const Highlights = () => {
   return (

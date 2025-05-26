@@ -1,5 +1,5 @@
 import React from 'react'
-import { servicieItems } from '../Data/data' // Adjust the path as per your project structure
+import { servicieItems } from './Data/data' // Adjust the path as per your project structure
 
 const Services = () => {
   return (

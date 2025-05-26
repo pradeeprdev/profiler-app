@@ -1,8 +1,8 @@
 "use client";
 
 import Image from 'next/image';
-import HeroImage from '../../../public/Hero.png';
-import { aboutItems, totalProjects } from '../Data/data'; // Adjust path as per your project
+import HeroImage from './assets/Hero.png';
+import { aboutItems, totalProjects } from './Data/data'; // Adjust path as per your project
 
 const About = () => {
     const handleDownload = () => {

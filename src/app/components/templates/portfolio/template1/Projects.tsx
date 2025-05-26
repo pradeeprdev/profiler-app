@@ -1,5 +1,5 @@
 import React from 'react'
-import { projectItems } from '../Data/data' // Adjust the path as per your project structure
+import { projectItems } from './Data/data' // Adjust the path as per your project structure
 import Image from 'next/image';
   
 const Projects = () => {

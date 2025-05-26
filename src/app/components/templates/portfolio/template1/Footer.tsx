@@ -1,5 +1,5 @@
 import React from 'react'
-import { footerItems } from '../Data/data' // Adjust the path as per your project structure
+import { footerItems } from './Data/data' // Adjust the path as per your project structure
 
 const Footer = () => {
   return (

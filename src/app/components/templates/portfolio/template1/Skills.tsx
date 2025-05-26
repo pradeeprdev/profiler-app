@@ -1,5 +1,5 @@
 import React from 'react'
-import { skillItems } from '../Data/data'
+import { skillItems } from './Data/data'
 
 const Skills = () => {
     
