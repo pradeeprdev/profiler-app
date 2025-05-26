@@ -21,5 +21,25 @@ export default function UserPage({ params }: Props) {
     <div className="min-h-screen flex items-center justify-center text-3xl font-bold">
       Hello, {username.charAt(0).toUpperCase() + username.slice(1)}! This is Your Portfolio
     </div>
+    // <div className="bg-black text-white">
+    //   <div className="flex justify-center">
+    //     <div className="" style={{ maxWidth: '70rem' }}>
+    //       <Header />
+    //       <Hero />
+    //       <About />
+    //       <Resume />  
+    //       <Services />
+    //       <Skills />
+    //       <Projects />
+    //     </div>
+    //   </div>
+    //     <Highlights />
+    //   <div className="flex justify-center">
+    //     <div className="" style={{ maxWidth: '70rem' }}>
+    //       <Contact />
+    //       <Footer />
+    //     </div>
+    //   </div>
+    // </div>
   );
 }
