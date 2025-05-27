@@ -1,4 +1,3 @@
-import React from 'react'
 
 import About from "./About";
 import Contact from "./Contact";
@@ -10,9 +9,13 @@ import Projects from "./Projects";
 import Resume from "./Resume";
 import Services from "./Services";
 import Skills from "./Skills";
-import './styles/style.css'
+import './styles/style.css';
 
-export default function Template1() {
+
+type Template1Props = {
+  data: any;
+};
+export default function Template1({ data }: Template1Props) {
 //   const { username } = params;
 
   return (
@@ -22,13 +25,13 @@ export default function Template1() {
     <div className="bg-black text-white">
       <div className="flex justify-center">
         <div className="" style={{ maxWidth: '70rem' }}>
-          <Header />
-          <Hero />
-          <About />
-          <Resume />  
+          <Header data={data}/>
+          <Hero data={data}/>
+          <About data={data}/>
+          <Resume data={data}/>  
           <Services />
-          <Skills />
-          <Projects />
+          <Skills data={data}/>
+          <Projects data={data}/>
         </div>
       </div>
         <Highlights />

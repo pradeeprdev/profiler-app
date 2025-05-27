@@ -4,7 +4,9 @@ import Image from 'next/image';
 import HeroImage from './assets/Hero.png';
 import { aboutItems, totalProjects } from './Data/data'; // Adjust path as per your project
 
-const About = () => {
+
+
+const About = ({data}:{data:any}) => {
     const handleDownload = () => {
         const link = document.createElement('a');
         link.href = '/Pradeep_Rawat_Resume.pdf';
@@ -29,9 +31,12 @@ const About = () => {
                 ))}
                 </ul>
                 <ul className='text-gray-400 pl-5 space-y-4'>
-                {aboutItems.map((item, index) => (
-                    <li key={index}>{item.description}</li>
-                ))}
+                {/* {aboutItems.map((item, index) => ( */}
+                    <li>{data.user.name}</li>
+                    <li>{data.user.address}</li>
+                    <li>{data.user.email}</li>
+                    <li>{data.user.phone}</li>
+                {/* ))} */}
                 </ul>
             </div>
             <p className='text-xl py-4'><span className='primary-color'>{totalProjects}</span> Project complete</p>

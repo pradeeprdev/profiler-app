@@ -1,7 +1,5 @@
-import React from 'react'
-import { skillItems } from './Data/data'
 
-const Skills = () => {
+const Skills = ({data}: {data:any}) => {
     
   return (
     <div className='p-5 pt-60' id='Skills'>
@@ -15,7 +13,7 @@ const Skills = () => {
         </div>
         <p className='mt-10 text-center'>I thrive on bringing innovative ideas to life through code. With a passion for building responsive web applications and a growing interest in blockchain and cloud technologies.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-20">
-            {skillItems.map((item, index) => (
+            {data.user.skills.map((item:any, index:any) => (
                 <div key={index} className="relative rounded-md bg-gray-100 bg-opacity-15 p-1">
                     <div className='absolute bottom-2 flex justify-between' style={{width: `${(Number(item.rating)*10)}%` }}>
                         <div>{item.name}</div>
