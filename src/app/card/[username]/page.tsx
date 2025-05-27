@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // ✅ This does NOT need to be async unless you fetch data
-export default function CardPage({ params }: Props) {
-  const { username } = params;
+export default async function CardPage({ params }: Props) {
+  const { username } = await params;
 
   return (
     <div className="min-h-screen flex items-center justify-center">

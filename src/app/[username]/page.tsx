@@ -13,14 +13,15 @@ export const dynamic = 'force-dynamic';
 
 // Optional: Dynamic metadata
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+   const { username } = await params
   return {
-    title: `${params.username}'s Portfolio`,
-    description: `Welcome to ${params.username}'s portfolio`,
+    title: `${username}'s Portfolio`,
+    description: `Welcome to ${username}'s portfolio`,
   };
 }
 
-export default function CardPage({ params }: Props) {
-  const { username } = params;
+export default async function CardPage({ params }: Props) {
+  const { username } = await params;
 
   return (
     <div className="min-h-screen flex items-center justify-center">
