@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 export default function RegisterPage() {
-  const [form, setForm] = useState({ username: '', email: '', password: '' });
+  const [form, setForm] = useState({ username: '', email: '', password: '', confirmPassword: '' });
   const [error, setError] = useState('');
   const router = useRouter();
 
@@ -16,11 +16,18 @@ export default function RegisterPage() {
     e.preventDefault();
     setError('');
 
-    const res = await fetch('/api/register', {
+    const res = await fetch('/api/auth/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form),
+      body: JSON.stringify({
+        username: form.username,
+        email: form.email,
+        password: form.password,
+        confirmPassword: form.confirmPassword,
+      }),
     });
+
+    console.log('Response:', res);
 
     if (res.ok) {
       router.replace('/login');
@@ -57,6 +64,15 @@ export default function RegisterPage() {
           type="password"
           name="password"
           placeholder="Password"
+          className="w-full mb-4 px-4 py-2 border border-gray-300 rounded-lg"
+          onChange={handleChange}
+          required
+        />
+
+        <input
+          type="password"
+          name="confirmPassword"
+          placeholder="Confirm Password"
           className="w-full mb-4 px-4 py-2 border border-gray-300 rounded-lg"
           onChange={handleChange}
           required

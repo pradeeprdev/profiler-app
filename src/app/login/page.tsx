@@ -16,14 +16,14 @@ export default function LoginPage() {
     e.preventDefault();
     setError('');
 
-    const res = await fetch('/api/login', {
+    const res = await fetch('/api/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form),
     });
 
     if (res.ok) {
-      router.push('/dashboard');
+      router.push('/');
     } else {
       const data = await res.json();
       setError(data.message || 'Login failed');

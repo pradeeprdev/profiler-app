@@ -1,25 +1,33 @@
+import Register from '@/app/lib/models/Register';
+import dbConnect from '@/app/lib/mongodb';
 import { NextRequest, NextResponse } from 'next/server';
-import connectToDB from '@/app/lib/mongodb';
-import User from '@/app/lib/models/User';
 
 export async function POST(req: NextRequest) {
-  const { name, email } = await req.json();
+  try {
+    console.log('Received request:', req.method, req.url);
+    const body = await req.json();
+    console.log('Received body:', body);
 
-  if (!name || !email) {
-    return NextResponse.json({ error: 'Missing fields' }, { status: 400 });
+    const { username, email, password, confirmPassword } = body;
+
+    if (!username || !email || !password || !confirmPassword) {
+      return NextResponse.json({ error: 'Missing fields' }, { status: 400 });
+    }
+
+    await dbConnect();
+
+    const existingUser = await Register.findOne({ email });
+    if (existingUser) {
+      return NextResponse.json({ error: 'Email already in use' }, { status: 400 });
+    }
+
+    const user = new Register({ username, email, password, confirmPassword });
+    await user.save();
+
+    return NextResponse.json({ message: 'User registered successfully' });
+
+  } catch (error) {
+    console.error('API error:', error);
+    return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
   }
-
-  await connectToDB();
-
-  // Check if user exists
-  const existingUser = await User.findOne({ email });
-  if (existingUser) {
-    return NextResponse.json({ error: 'Email already in use' }, { status: 400 });
-  }
-
-  // Create user
-  const user = new User({ name, email });
-  await user.save();
-
-  return NextResponse.json({ message: 'User registered successfully' });
 }
