@@ -1,9 +1,7 @@
 "use client";
 
-import React from 'react'
-import { resumeItems } from './Data/data'
 
-const Resume = () => {
+const Resume = ({data}:{data:any}) => {
     const handleDownload = () => {
         const link = document.createElement('a');
         link.href = '/Pradeep_Rawat_Resume.pdf';
@@ -22,7 +20,7 @@ const Resume = () => {
         </div>
         <p className='mt-7 text-center'>I am passionate about applying my technical expertise and problem-solving abilities to drive innovation and deliver impactful solutions. I thrive in dynamic, fast-paced environments, where I can contribute to forward-thinking projects and continually refine my skills.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-20">
-            {resumeItems.map((item, index) => (
+            {data.user.experiences.map((item:any, index:any) => (
                 <div key={index} className="rounded-md bg-gray-100 bg-opacity-15 p-8">
                     <p className='text-2xl primary-color font-extrabold'>{item.duration}</p>
                     <p className='text-2xl mt-3'>{item.title}</p>

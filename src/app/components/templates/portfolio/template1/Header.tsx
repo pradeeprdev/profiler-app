@@ -1,16 +1,17 @@
 "use client"    
 
-import React, { useState } from 'react'
-import { navItems } from './Data/data' // Adjust the path as per your project structure
 import MenuIcon from '@mui/icons-material/Menu';
+import { useState } from 'react';
+import { navItems } from './Data/data'; // Adjust the path as per your project structure
 
-const Header = () => {
+const Header = ({ data }: { data: any }) => {
     const [mobileMenu, setMobileMenu] = useState(false)
+    console.log('Header Data:', data.user.username);
   return (
         <div className='fixed w-screen z-10'  style={{ maxWidth: '70rem' }}>
         <div className='flex justify-between bg-black items-center py-3 p-5'>
             <div className='font-extrabold text-2xl hover:cursor-pointer '>
-            <a href="#Home">Pradeep</a>     
+            <a href="#Home">{data.user.name}</a>     
             </div>
             <div className='hidden md:block'>
                 <ul className='flex gap-6'>

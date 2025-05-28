@@ -1,8 +1,7 @@
-import React from 'react'
-import { projectItems } from './Data/data' // Adjust the path as per your project structure
 import Image from 'next/image';
-  
-const Projects = () => {
+import Ideamaze from '../template1/assets/ideamaze.png'; // Adjust the path as per your project structure
+
+const Projects = ({data}:{data:any}) => {
   return (
     <div className='p-5 pt-60' id='Projects'>
         <div className='flex justify-center'>
@@ -13,12 +12,12 @@ const Projects = () => {
         </div>
         <p className='mt-7 text-center'>Developed projects in the field of growing technologies containing ML, Blockchain, Cloud Computing.</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
-            {projectItems.map((item, index) => (
+            {data.user.projects.map((item:any, index:any) => (
             <div key={index} className="group hover:cursor-pointer rounded-lg overflow-hidden">
               <div className="relative group-hover:bg-yellow-400 transition-colors duration-300 overflow-hidden h-52 w-full" >
                 <Image
                   className='object-cover hover:opacity-50 h-full w-full'
-                  src={item.image}
+                  src={Ideamaze}
                   alt='Project Image'
                 />
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300">

@@ -20,14 +20,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function CardPage({ params }: Props) {
-  const { username } = await params;
 
+async function fetchUserData(username: string) {
+  const res = await fetch(`http://localhost:3000/api/user?username=${username}`, {
+    cache: 'no-store',
+  });
+
+  if (!res.ok) {
+    throw new Error('Failed to fetch user data');
+  }
+
+  return res.json();
+}
+
+export default async function CardPage({ params }: Props) {
+  // const { username } = await params;
+  const userData = await fetchUserData('pradeeprawat');
+  console.log('User Data:', userData);
   return (
     <div className="min-h-screen flex items-center justify-center">
       <h2 className="text-2xl font-semibold">
-        This is {username}&apos;s portfolio, Hey there
-        <Template1 />
+        {/* This is {username}&apos;s portfolio, Hey there */}
+        <Template1 data={userData}/>
       </h2>
     </div>
   );

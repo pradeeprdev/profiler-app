@@ -1,16 +1,15 @@
-import React from 'react'
 import Image from 'next/image';
-import HeroImage from './assets/Hero.png'
+import HeroImage from './assets/Hero.png';
 
-const Hero = () => {
+const Hero = ({data}: {data:any}) => {
   return (
     <div id='Home'>
       <div className='hidden md:block'>
         <div className='flex justify-between items-center pt-10 p-5'>
             <div className='w-100'>
                 <p className='primary-color tracking-widest'>HELLO!</p>
-                <p className='text-5xl font-bold primary-color mt-5'><span className='text-white'>I&lsquo;m </span>Pradeep</p>
-                <p className='text-5xl font-bold primary-color'>Rawat</p>
+                <p className='text-5xl font-bold primary-color mt-5'><span className='text-white'>I&lsquo;m </span>{data.user.name}</p>
+                {/* <p className='text-5xl font-bold primary-color'>Rawat</p> */}
 
                 <p className='text-xl py-6'>A freelancer web developer</p>
 
