@@ -58,7 +58,7 @@ export default function LoginPage() {
           type="submit"
           className="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition"
         >
-          Login
+          Login User
         </button>
 
         <p className="text-sm text-center mt-4">
