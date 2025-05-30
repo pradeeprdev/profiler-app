@@ -36,7 +36,8 @@ async function fetchUserData(username: string) {
 
 export default async function CardPage({ params }: Props) {
   // const { username } = await params;
-  const userData = await fetchUserData('pradeeprawat');
+  const { username } = await params
+  const userData = await fetchUserData(`${username}`);
   console.log('User Data:', userData);
   return (
     <div className="min-h-screen flex items-center justify-center">
