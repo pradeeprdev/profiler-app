@@ -21,8 +21,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Email already in use' }, { status: 400 });
     }
 
-    const user = new Register({ username, email, password, confirmPassword });
-    await user.save();
+    const regis = new Register({ username, email, password, confirmPassword });
+    await regis.save();
 
     return NextResponse.json({ message: 'User registered successfully' });
 

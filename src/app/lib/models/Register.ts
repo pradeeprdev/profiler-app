@@ -16,5 +16,5 @@ const RegisterSchema = new Schema<UserR>({
   timestamps: true,
 });
 
-const Register = models.User || model<UserR>('Register', RegisterSchema);
+const Register = models.Register || model<UserR>('Register', RegisterSchema);
 export default Register;
