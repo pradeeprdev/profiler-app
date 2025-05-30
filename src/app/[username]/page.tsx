@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 
 // Optional: Dynamic metadata
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-   const { username } = await params
+  const { username } = await params
   return {
     title: `${username}'s Portfolio`,
     description: `Welcome to ${username}'s portfolio`,
@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 
 async function fetchUserData(username: string) {
-  const res = await fetch(`http://localhost:3000/api/user?username=${username}`, {
+  const backendUrl = process.env.BACKEND_URL || 'http://localhost:3000/api/';
+  const res = await fetch(`${backendUrl}user?username=${username}`, {
     cache: 'no-store',
   });
 
@@ -41,7 +42,7 @@ export default async function CardPage({ params }: Props) {
     <div className="min-h-screen flex items-center justify-center">
       <h2 className="text-2xl font-semibold">
         {/* This is {username}&apos;s portfolio, Hey there */}
-        <Template1 data={userData}/>
+        <Template1 data={userData} />
       </h2>
     </div>
   );
