@@ -20,9 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-
 async function fetchUserData(username: string) {
-  const res = await fetch(`http://localhost:3000/api/user?username=${username}`, {
+  const res = await fetch(`https://myprofilehub.vercel.app/api/user?username=${username}`, {
     cache: 'no-store',
   });
 
