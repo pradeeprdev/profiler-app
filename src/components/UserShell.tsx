@@ -10,6 +10,8 @@ import { ThemeMode, useTheme } from './ThemeProvider';
 
 const USER_NAV: Array<{ href: string; label: string }> = [
   { href: '/dashboard', label: 'Dashboard' },
+  { href: '/templates', label: 'Template Gallery' },
+  { href: '/portfolios', label: 'My Portfolios' },
   { href: '/profile', label: 'Profile & Avatar' },
   { href: '/resumes', label: 'Resumes' },
   { href: '/feed', label: 'Feed' },
