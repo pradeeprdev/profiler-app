@@ -7,12 +7,10 @@ import { apiFetch, setUserSession } from '../../lib/api';
 import { AuthResponse } from '../../shared/types';
 import { loginSchema } from '../../shared/validation';
 
-const IS_DEV = process.env.NODE_ENV !== 'production';
-
 export default function UserLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState(IS_DEV ? 'member@profiler.local' : '');
-  const [password, setPassword] = useState(IS_DEV ? 'Member@12345!' : '');
+  const [email, setEmail] = useState('member@profiler.local');
+  const [password, setPassword] = useState('Member@12345!');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -55,11 +53,9 @@ export default function UserLoginPage() {
         <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
           Workspace &amp; Professional Identity Portal
         </p>
-        {IS_DEV ? (
-          <p className="mt-2 rounded bg-slate-100 dark:bg-zinc-800 px-2.5 py-1.5 text-[11px] text-slate-600 dark:text-zinc-300">
-            Dev default credentials pre-filled for quick sign-in.
-          </p>
-        ) : null}
+        <p className="mt-2 rounded bg-slate-100 dark:bg-zinc-800 px-2.5 py-1.5 text-[11px] text-slate-600 dark:text-zinc-300">
+          Default demo credentials pre-filled for quick sign-in.
+        </p>
 
         {error ? (
           <div className="mt-4 rounded-md border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/50 px-3 py-2 text-xs text-rose-700 dark:text-rose-300">
