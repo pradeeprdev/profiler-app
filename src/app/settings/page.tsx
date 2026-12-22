@@ -6,6 +6,7 @@ import { UserAuthGuard } from '../../components/UserAuthGuard';
 import { UserShell } from '../../components/UserShell';
 import { apiFetch } from '../../lib/api';
 import { AuditLogEntry, PaginatedResponse } from '../../shared/types';
+import { TableSkeleton } from '../../shared/ui';
 import { changePasswordSchema } from '../../shared/validation';
 
 export default function UserSettingsPage() {
@@ -173,7 +174,7 @@ export default function UserSettingsPage() {
               </div>
 
               {loadingActivity ? (
-                <p className="text-xs text-slate-500">Loading history...</p>
+                <TableSkeleton rows={5} columns={4} />
               ) : activity.length === 0 ? (
                 <p className="text-xs text-slate-500">No events recorded yet.</p>
               ) : (

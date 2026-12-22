@@ -134,15 +134,15 @@ export function LandingShowcase() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 selection:bg-indigo-600 selection:text-white">
+    <div className="min-h-screen overflow-x-hidden bg-white text-slate-900 dark:bg-zinc-950 dark:text-zinc-100 selection:bg-indigo-600 selection:text-white">
       {/* Sticky Navigation */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 dark:border-zinc-800/80 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2.5">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <Link href="/" className="flex items-center gap-2 shrink-0">
             <span className="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-600 to-slate-900 dark:from-indigo-500 dark:to-sky-500 text-white font-bold text-sm flex items-center justify-center shadow-xs">
               P
             </span>
-            <span className="text-lg font-bold tracking-tight">Profiler</span>
+            <span className="text-base sm:text-lg font-bold tracking-tight">Profiler</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-slate-600 dark:text-zinc-400">
@@ -163,12 +163,12 @@ export function LandingShowcase() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
               aria-label="Toggle color theme"
-              className="rounded-lg border border-slate-200 dark:border-zinc-800 px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-900"
+              className="rounded-lg border border-slate-200 dark:border-zinc-800 px-2 sm:px-2.5 py-1.5 text-xs font-medium text-slate-600 dark:text-zinc-300 hover:bg-slate-100 dark:hover:bg-zinc-900"
             >
               {theme === 'dark' ? 'Light' : 'Dark'}
             </button>
@@ -176,23 +176,23 @@ export function LandingShowcase() {
             {isSignedIn ? (
               <Link
                 href="/dashboard"
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700 transition-colors"
+                className="rounded-lg bg-indigo-600 px-3 sm:px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700 transition-colors whitespace-nowrap"
               >
-                Open Dashboard →
+                Dashboard →
               </Link>
             ) : (
               <>
                 <Link
                   href="/login"
-                  className="rounded-lg px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-900 transition-colors"
+                  className="rounded-lg px-2.5 sm:px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-900 transition-colors whitespace-nowrap"
                 >
                   Sign in
                 </Link>
                 <Link
                   href="/register"
-                  className="rounded-lg bg-slate-900 dark:bg-white px-4 py-2 text-xs font-semibold text-white dark:text-slate-950 hover:opacity-90 transition-opacity"
+                  className="rounded-lg bg-slate-900 dark:bg-white px-3 sm:px-4 py-2 text-xs font-semibold text-white dark:text-slate-950 hover:opacity-90 transition-opacity whitespace-nowrap"
                 >
-                  Get Started Free
+                  Get Started
                 </Link>
               </>
             )}

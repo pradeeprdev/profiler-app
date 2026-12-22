@@ -13,6 +13,7 @@ import {
   PortfolioStatus,
   ProfileVisibility,
 } from '../../shared/types';
+import { Skeleton, TableSkeleton } from '../../shared/ui';
 
 interface ProfileSnapshot {
   headline: string | null;
@@ -196,7 +197,11 @@ function DashboardContent({ user }: { user: AuthenticatedUser }) {
             </div>
 
             {loading ? (
-              <p className="text-xs text-slate-500">Loading portfolios...</p>
+              <div className="space-y-2.5">
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-12 w-full" />
+                <Skeleton className="h-12 w-full" />
+              </div>
             ) : portfolios.length === 0 ? (
               <div className="rounded-lg border border-dashed border-slate-200 dark:border-zinc-800 p-6 text-center space-y-2">
                 <p className="text-xs text-slate-500">
@@ -273,7 +278,10 @@ function DashboardContent({ user }: { user: AuthenticatedUser }) {
             </div>
 
             {loading ? (
-              <p className="text-xs text-slate-500">Loading resumes...</p>
+              <div className="space-y-2.5">
+                <Skeleton className="h-11 w-full" />
+                <Skeleton className="h-11 w-full" />
+              </div>
             ) : resumes.length === 0 ? (
               <div className="rounded-lg border border-dashed border-slate-200 dark:border-zinc-800 p-6 text-center space-y-2">
                 <p className="text-xs text-slate-500">
@@ -357,7 +365,7 @@ function DashboardContent({ user }: { user: AuthenticatedUser }) {
               </Link>
             </div>
             {loading ? (
-              <p className="mt-4 text-xs text-slate-500">Loading activity...</p>
+              <TableSkeleton rows={4} columns={2} />
             ) : activity.length === 0 ? (
               <p className="mt-4 text-xs text-slate-500">
                 No recorded activity yet.

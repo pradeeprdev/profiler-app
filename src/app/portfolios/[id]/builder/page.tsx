@@ -21,6 +21,7 @@ import {
   PortfolioStatus,
   TemplateThemeConfig,
 } from '../../../../shared/types';
+import { BuilderSkeleton } from '../../../../shared/ui';
 
 function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
   const [portfolio, setPortfolio] = useState<PortfolioDto | null>(null);
@@ -31,6 +32,9 @@ function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
   );
   const [viewport, setViewport] = useState<'desktop' | 'tablet' | 'mobile'>(
     'desktop',
+  );
+  const [mobilePane, setMobilePane] = useState<'content' | 'preview' | 'design'>(
+    'preview',
   );
   const [importOpen, setImportOpen] = useState(false);
 
@@ -182,11 +186,7 @@ function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
   }
 
   if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-zinc-950 text-xs text-slate-500">
-        Loading portfolio builder...
-      </div>
-    );
+    return <BuilderSkeleton />;
   }
 
   if (!portfolio) {
@@ -200,17 +200,19 @@ function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
   const renderModel = portfolioDtoToRenderModel(portfolio);
 
   return (
-    <div className="h-screen flex flex-col bg-slate-100 dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 overflow-hidden">
+    <div className="min-h-screen lg:h-screen flex flex-col bg-slate-100 dark:bg-zinc-950 text-slate-900 dark:text-zinc-100 lg:overflow-hidden">
       {/* Top Toolbar */}
-      <header className="h-14 shrink-0 border-b border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
+      <header className="min-h-14 shrink-0 border-b border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <Link
             href="/portfolios"
-            className="rounded border border-slate-300 dark:border-zinc-700 px-2.5 py-1 text-xs font-medium hover:bg-slate-50 dark:hover:bg-zinc-800"
+            className="rounded border border-slate-300 dark:border-zinc-700 px-2.5 py-1 text-xs font-medium hover:bg-slate-50 dark:hover:bg-zinc-800 shrink-0"
           >
             ← Back
           </Link>
-          <span className="text-sm font-semibold truncate">{portfolio.title}</span>
+          <span className="text-sm font-semibold truncate max-w-[140px] sm:max-w-xs">
+            {portfolio.title}
+          </span>
           <span className="hidden sm:inline-block text-[11px] text-slate-500">
             {saveState === 'saving'
               ? 'Autosaving...'
@@ -237,19 +239,19 @@ function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs">
           <button
             type="button"
             onClick={() => setImportOpen(true)}
             className="rounded border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 px-2.5 py-1 font-medium text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100"
           >
-            Import Resume / Site
+            Import
           </button>
           <button
             type="button"
             disabled={undoStack.length === 0}
             onClick={handleUndo}
-            className="rounded border border-slate-300 dark:border-zinc-700 px-2 py-1 disabled:opacity-40"
+            className="hidden sm:inline-block rounded border border-slate-300 dark:border-zinc-700 px-2 py-1 disabled:opacity-40"
           >
             Undo
           </button>
@@ -257,7 +259,7 @@ function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
             type="button"
             disabled={redoStack.length === 0}
             onClick={handleRedo}
-            className="rounded border border-slate-300 dark:border-zinc-700 px-2 py-1 disabled:opacity-40"
+            className="hidden sm:inline-block rounded border border-slate-300 dark:border-zinc-700 px-2 py-1 disabled:opacity-40"
           >
             Redo
           </button>
@@ -268,24 +270,48 @@ function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
               target="_blank"
               className="rounded border border-slate-300 dark:border-zinc-700 px-2.5 py-1.5 font-medium"
             >
-              View Live ↗
+              Live ↗
             </Link>
           ) : null}
           <button
             type="button"
             onClick={handlePublishToggle}
-            className={`rounded px-3.5 py-1.5 font-semibold text-white ${
+            className={`rounded px-3 py-1.5 font-semibold text-white ${
               portfolio.status === PortfolioStatus.PUBLISHED
                 ? 'bg-emerald-600 hover:bg-emerald-700'
                 : 'bg-indigo-600 hover:bg-indigo-700'
             }`}
           >
             {portfolio.status === PortfolioStatus.PUBLISHED
-              ? 'Published (Unpublish)'
+              ? 'Published'
               : 'Publish'}
           </button>
         </div>
       </header>
+
+      {/* Mobile Pane Switcher */}
+      <div className="lg:hidden grid grid-cols-3 border-b border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs">
+        {(
+          [
+            ['content', 'Content'],
+            ['preview', 'Live Preview'],
+            ['design', 'Design'],
+          ] as const
+        ).map(([pane, label]) => (
+          <button
+            key={pane}
+            type="button"
+            onClick={() => setMobilePane(pane)}
+            className={`py-2.5 font-semibold border-b-2 transition-colors ${
+              mobilePane === pane
+                ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400'
+                : 'border-transparent text-slate-500'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
       {error ? (
         <div className="bg-rose-50 dark:bg-rose-950/60 border-b border-rose-200 dark:border-rose-900 px-4 py-1.5 text-xs text-rose-700 dark:text-rose-300">
@@ -294,22 +320,34 @@ function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
       ) : null}
 
       {/* 3-Pane Builder */}
-      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
-        <BuilderLeftPanel
-          portfolio={portfolio}
-          onPatchPortfolio={handlePatchPortfolio}
-          onUpdateSections={handleUpdateSections}
-          onReload={loadPortfolio}
-        />
+      <div className="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
+        <div
+          className={
+            mobilePane === 'content'
+              ? 'flex w-full lg:w-auto lg:h-full'
+              : 'hidden lg:flex lg:h-full'
+          }
+        >
+          <BuilderLeftPanel
+            portfolio={portfolio}
+            onPatchPortfolio={handlePatchPortfolio}
+            onUpdateSections={handleUpdateSections}
+            onReload={loadPortfolio}
+          />
+        </div>
 
         {/* Center Real-Time Preview */}
-        <main className="flex-1 overflow-auto p-4 sm:p-6 flex justify-center">
+        <main
+          className={`${
+            mobilePane === 'preview' ? 'flex' : 'hidden lg:flex'
+          } flex-1 overflow-auto p-3 sm:p-6 justify-center`}
+        >
           <div
             className={`bg-white shadow-xl border border-slate-200 dark:border-zinc-800 overflow-y-auto transition-all duration-300 ${
               viewport === 'mobile'
-                ? 'w-[390px] rounded-3xl border-4 border-slate-800'
+                ? 'w-full max-w-[390px] rounded-3xl border-4 border-slate-800'
                 : viewport === 'tablet'
-                  ? 'w-[768px] rounded-xl'
+                  ? 'w-full max-w-[768px] rounded-xl'
                   : 'w-full max-w-5xl rounded-xl'
             }`}
           >
@@ -317,11 +355,19 @@ function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
           </div>
         </main>
 
-        <BuilderRightPanel
-          portfolio={portfolio}
-          theme={renderModel.theme}
-          onChangeTheme={handleChangeTheme}
-        />
+        <div
+          className={
+            mobilePane === 'design'
+              ? 'flex w-full lg:w-auto lg:h-full'
+              : 'hidden lg:flex lg:h-full'
+          }
+        >
+          <BuilderRightPanel
+            portfolio={portfolio}
+            theme={renderModel.theme}
+            onChangeTheme={handleChangeTheme}
+          />
+        </div>
       </div>
 
       <SmartImportModal

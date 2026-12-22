@@ -22,7 +22,7 @@ import { UserAuthGuard } from '../../components/UserAuthGuard';
 import { UserShell } from '../../components/UserShell';
 import { apiFetch } from '../../lib/api';
 import { AuthenticatedUser, ExportFormat } from '../../shared/types';
-import { Button, Card } from '../../shared/ui';
+import { Button, Card, CardGridSkeleton, Spinner } from '../../shared/ui';
 
 type EditorTab = 'profile' | 'experience' | 'projects' | 'skills';
 
@@ -283,7 +283,13 @@ function ResumeWorkspace({ user }: { user: AuthenticatedUser }) {
                 handleDownloadFormat('pdf', resumePreviewRef.current, content)
               }
             >
-              {exporting === 'pdf' ? 'Generating PDF...' : 'Download PDF'}
+              {exporting === 'pdf' ? (
+                <span className="inline-flex items-center gap-1.5">
+                  <Spinner size="sm" /> Generating PDF...
+                </span>
+              ) : (
+                'Download PDF'
+              )}
             </Button>
             <Button
               type="button"
@@ -353,7 +359,7 @@ function ResumeWorkspace({ user }: { user: AuthenticatedUser }) {
           Available Resume Templates ({templates.length})
         </h2>
         {loading ? (
-          <p className="text-xs text-slate-500">Loading resume templates...</p>
+          <CardGridSkeleton count={3} columns={3} />
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {templates.map((tpl) => (

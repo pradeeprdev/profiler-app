@@ -15,6 +15,7 @@ import {
   PortfolioDto,
   PortfolioTemplateDto,
 } from '../../shared/types';
+import { CardGridSkeleton } from '../../shared/ui';
 
 function TemplateMarketplaceContent() {
   const router = useRouter();
@@ -181,14 +182,7 @@ function TemplateMarketplaceContent() {
 
       {/* Gallery Grid */}
       {loading ? (
-        <div className="grid gap-6 md:grid-cols-2">
-          {[1, 2, 3, 4].map((n) => (
-            <div
-              key={n}
-              className="h-80 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-100 dark:bg-zinc-900 animate-pulse"
-            />
-          ))}
-        </div>
+        <CardGridSkeleton count={4} columns={2} />
       ) : displayed.length === 0 ? (
         <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-10 text-center text-sm text-slate-500">
           No published templates match your filters.

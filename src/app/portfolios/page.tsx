@@ -6,6 +6,7 @@ import { UserAuthGuard } from '../../components/UserAuthGuard';
 import { UserShell } from '../../components/UserShell';
 import { apiFetch } from '../../lib/api';
 import { PortfolioDto, PortfolioStatus } from '../../shared/types';
+import { CardGridSkeleton } from '../../shared/ui';
 
 function MyPortfoliosContent() {
   const [portfolios, setPortfolios] = useState<PortfolioDto[]>([]);
@@ -72,7 +73,7 @@ function MyPortfoliosContent() {
       ) : null}
 
       {loading ? (
-        <p className="text-xs text-slate-500">Loading portfolios...</p>
+        <CardGridSkeleton count={4} columns={2} />
       ) : portfolios.length === 0 ? (
         <div className="rounded-xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-10 text-center space-y-3">
           <h2 className="text-base font-semibold">No portfolios created yet</h2>
