@@ -10,3 +10,22 @@ body {
   background-color: #09090b;
   color: #f4f4f5;
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .resume-sheet,
+  .resume-sheet * {
+    visibility: visible;
+  }
+  .resume-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

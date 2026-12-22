@@ -1,6 +1,10 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  ImportedDraftPayload,
+  SmartImportModal,
+} from '../../components/SmartImportModal';
 import { UserAuthGuard } from '../../components/UserAuthGuard';
 import { UserShell } from '../../components/UserShell';
 import { apiFetch } from '../../lib/api';
@@ -21,6 +25,23 @@ interface ProfileRecord {
   visibility: ProfileVisibility;
   showEmail: boolean;
   showPhone: boolean;
+  experiences?: Array<{
+    id: string;
+    title: string;
+    organization: string;
+    startDate: string;
+    endDate: string | null;
+    isCurrent: boolean;
+  }>;
+  educations?: Array<{
+    id: string;
+    institution: string;
+    degree: string;
+    startYear: number;
+    endYear: number | null;
+  }>;
+  skills?: Array<{ id: string; name: string }>;
+  certifications?: Array<{ id: string; name: string; issuer: string }>;
 }
 
 function ProfileEditor({
@@ -50,10 +71,13 @@ function ProfileEditor({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [profileDetails, setProfileDetails] = useState<ProfileRecord | null>(null);
 
-  useEffect(() => {
+  const loadProfile = useCallback(() => {
     apiFetch<ProfileRecord>('/profiles/me')
       .then((p) => {
+        setProfileDetails(p);
         setHeadline(p.headline || '');
         setBio(p.bio || '');
         setLocation(p.location || '');
@@ -64,6 +88,31 @@ function ProfileEditor({
       })
       .catch(() => undefined);
   }, []);
+
+  useEffect(() => {
+    loadProfile();
+  }, [loadProfile]);
+
+  async function handleApplyImport(
+    payload: Omit<ImportedDraftPayload, 'sourceType' | 'sourceSummary'>,
+  ) {
+    const updated = await apiFetch<ProfileRecord>('/profiles/me/import/apply', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    setProfileDetails(updated);
+    if (payload.fullName) setFullName(payload.fullName);
+    if (payload.headline) {
+      setHeadline(payload.headline);
+      setDesignation(payload.headline);
+    }
+    if (payload.bio) setBio(payload.bio);
+    if (payload.location) setLocation(payload.location);
+    if (payload.phone) setPhone(payload.phone);
+    if (payload.website) setWebsite(payload.website);
+    await refreshUser();
+    setStatusMsg('Profile auto-filled from imported resume / website.');
+  }
 
   async function handleAvatarChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -178,13 +227,22 @@ function ProfileEditor({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight">
-          Profile &amp; Identity
-        </h1>
-        <p className="text-sm text-slate-500 dark:text-zinc-400">
-          Update your personal details, avatar, job information, and privacy.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-semibold tracking-tight">
+            Profile &amp; Identity
+          </h1>
+          <p className="text-sm text-slate-500 dark:text-zinc-400">
+            Update your personal details, avatar, job information, and privacy.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setImportOpen(true)}
+          className="rounded-md bg-indigo-600 px-3.5 py-2 text-xs font-medium text-white hover:bg-indigo-700 shrink-0"
+        >
+          Auto-Fill from Resume / Website
+        </button>
       </div>
 
       {errorMsg ? (
@@ -389,6 +447,74 @@ function ProfileEditor({
           </button>
         </div>
       </form>
+
+      {/* Imported / Structured Experience, Education & Skills */}
+      {profileDetails &&
+      ((profileDetails.experiences?.length || 0) > 0 ||
+        (profileDetails.educations?.length || 0) > 0 ||
+        (profileDetails.skills?.length || 0) > 0 ||
+        (profileDetails.certifications?.length || 0) > 0) ? (
+        <div className="grid gap-4 md:grid-cols-2">
+          {profileDetails.experiences && profileDetails.experiences.length > 0 ? (
+            <div className="rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2">
+              <h2 className="text-sm font-semibold">Experience</h2>
+              <div className="space-y-2 text-xs">
+                {profileDetails.experiences.map((exp) => (
+                  <div key={exp.id} className="border-b border-slate-100 dark:border-zinc-800 pb-2 last:border-0">
+                    <p className="font-medium">{exp.title} — {exp.organization}</p>
+                    <p className="text-slate-500">{exp.startDate} – {exp.isCurrent ? 'Present' : exp.endDate}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {profileDetails.educations && profileDetails.educations.length > 0 ? (
+            <div className="rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2">
+              <h2 className="text-sm font-semibold">Education</h2>
+              <div className="space-y-2 text-xs">
+                {profileDetails.educations.map((ed) => (
+                  <div key={ed.id} className="border-b border-slate-100 dark:border-zinc-800 pb-2 last:border-0">
+                    <p className="font-medium">{ed.degree}</p>
+                    <p className="text-slate-500">{ed.institution} ({ed.startYear}{ed.endYear ? `–${ed.endYear}` : ''})</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {profileDetails.skills && profileDetails.skills.length > 0 ? (
+            <div className="rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2">
+              <h2 className="text-sm font-semibold">Skills</h2>
+              <div className="flex flex-wrap gap-1.5">
+                {profileDetails.skills.map((sk) => (
+                  <span key={sk.id} className="rounded-full bg-slate-100 dark:bg-zinc-800 px-2.5 py-0.5 text-xs">
+                    {sk.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
+          {profileDetails.certifications && profileDetails.certifications.length > 0 ? (
+            <div className="rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 space-y-2">
+              <h2 className="text-sm font-semibold">Certifications</h2>
+              <div className="space-y-1 text-xs">
+                {profileDetails.certifications.map((c) => (
+                  <p key={c.id}>{c.name} — <span className="text-slate-500">{c.issuer}</span></p>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      <SmartImportModal
+        open={importOpen}
+        targetLabel="Profile"
+        onClose={() => setImportOpen(false)}
+        onApply={handleApplyImport}
+      />
     </div>
   );
 }

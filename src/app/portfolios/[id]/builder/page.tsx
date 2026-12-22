@@ -3,6 +3,10 @@
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ImportedDraftPayload,
+  SmartImportModal,
+} from '../../../../components/SmartImportModal';
 import { UserAuthGuard } from '../../../../components/UserAuthGuard';
 import { BuilderLeftPanel } from '../../../../components/portfolio-builder/BuilderLeftPanel';
 import { BuilderRightPanel } from '../../../../components/portfolio-builder/BuilderRightPanel';
@@ -28,6 +32,7 @@ function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
   const [viewport, setViewport] = useState<'desktop' | 'tablet' | 'mobile'>(
     'desktop',
   );
+  const [importOpen, setImportOpen] = useState(false);
 
   // Undo / Redo snapshots
   const [undoStack, setUndoStack] = useState<PortfolioDto[]>([]);
@@ -235,6 +240,13 @@ function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
         <div className="flex items-center gap-2 text-xs">
           <button
             type="button"
+            onClick={() => setImportOpen(true)}
+            className="rounded border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/40 px-2.5 py-1 font-medium text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100"
+          >
+            Import Resume / Site
+          </button>
+          <button
+            type="button"
             disabled={undoStack.length === 0}
             onClick={handleUndo}
             className="rounded border border-slate-300 dark:border-zinc-700 px-2 py-1 disabled:opacity-40"
@@ -311,6 +323,25 @@ function BuilderWorkspace({ portfolioId }: { portfolioId: string }) {
           onChangeTheme={handleChangeTheme}
         />
       </div>
+
+      <SmartImportModal
+        open={importOpen}
+        targetLabel="Portfolio"
+        onClose={() => setImportOpen(false)}
+        onApply={async (
+          payload: Omit<ImportedDraftPayload, 'sourceType' | 'sourceSummary'>,
+        ) => {
+          const updated = await apiFetch<PortfolioDto>(
+            `/portfolios/${portfolio.id}/import`,
+            {
+              method: 'POST',
+              body: JSON.stringify(payload),
+            },
+          );
+          setPortfolio(updated);
+          setSaveState('saved');
+        }}
+      />
     </div>
   );
 }
