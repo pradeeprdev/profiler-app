@@ -1,73 +1,75 @@
 'use client';
 
+import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import React, { useCallback, useEffect, useState } from 'react';
+import React from 'react';
 import { UserAuthGuard } from '../../components/UserAuthGuard';
 import { UserShell } from '../../components/UserShell';
 import { apiFetch } from '../../lib/api';
 import {
-  AuditLogEntry,
   AuthenticatedUser,
-  PaginatedResponse,
-  PortfolioDto,
   PortfolioStatus,
   ProfileVisibility,
 } from '../../shared/types';
 import { Skeleton, TableSkeleton } from '../../shared/ui';
 
-interface ProfileSnapshot {
-  headline: string | null;
-  bio: string | null;
-  location: string | null;
-  website: string | null;
-  visibility: ProfileVisibility;
-  experiences?: Array<{ id: string }>;
-  educations?: Array<{ id: string }>;
-  skills?: Array<{ id: string }>;
-}
-
-interface ResumeSnapshot {
-  id: string;
-  title: string;
-  exportCount: number;
-  updatedAt: string;
-  template?: { name: string; slug: string };
+interface DashboardSummaryResponse {
+  profile: {
+    headline: string | null;
+    bio: string | null;
+    location: string | null;
+    website: string | null;
+    visibility: ProfileVisibility;
+    experiencesCount: number;
+    educationsCount: number;
+    skillsCount: number;
+  } | null;
+  portfolios: Array<{
+    id: string;
+    title: string;
+    slug: string;
+    status: PortfolioStatus;
+    updatedAt: string;
+    template?: { name: string; slug: string };
+  }>;
+  resumes: Array<{
+    id: string;
+    title: string;
+    exportCount: number;
+    updatedAt: string;
+    template?: { name: string; slug: string };
+  }>;
+  activity: Array<{
+    id: string;
+    action: string;
+    targetType: string;
+    targetId: string | null;
+    createdAt: string;
+  }>;
 }
 
 function DashboardContent({ user }: { user: AuthenticatedUser }) {
-  const [profile, setProfile] = useState<ProfileSnapshot | null>(null);
-  const [portfolios, setPortfolios] = useState<PortfolioDto[]>([]);
-  const [resumes, setResumes] = useState<ResumeSnapshot[]>([]);
-  const [activity, setActivity] = useState<AuditLogEntry[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { data: summary, isLoading: loading } = useQuery({
+    queryKey: ['dashboard-summary', user.id],
+    queryFn: () =>
+      apiFetch<DashboardSummaryResponse>('/users/me/dashboard-summary'),
+    staleTime: 45_000,
+  });
 
-  const loadWorkspace = useCallback(async () => {
-    setLoading(true);
-    const [profRes, portRes, resumeRes, actRes] = await Promise.all([
-      apiFetch<ProfileSnapshot>('/profiles/me').catch(() => null),
-      apiFetch<PortfolioDto[]>('/portfolios/me').catch(() => []),
-      apiFetch<ResumeSnapshot[]>('/resumes').catch(() => []),
-      apiFetch<PaginatedResponse<AuditLogEntry>>(
-        '/users/me/activity?pageSize=6',
-      ).catch(() => ({ items: [] })),
-    ]);
-
-    setProfile(profRes);
-    setPortfolios(portRes);
-    setResumes(resumeRes);
-    setActivity(actRes.items || []);
-    setLoading(false);
-  }, []);
-
-  useEffect(() => {
-    void loadWorkspace();
-  }, [loadWorkspace]);
+  const profile = summary?.profile ?? null;
+  const portfolios = summary?.portfolios ?? [];
+  const resumes = summary?.resumes ?? [];
+  const activity = summary?.activity ?? [];
 
   const checklist = [
     { label: 'Upload profile photo', done: Boolean(user.avatarUrl), href: '/profile' },
     { label: 'Set headline & bio', done: Boolean(profile?.headline && profile?.bio), href: '/profile' },
-    { label: 'Add experience or education', done: Boolean((profile?.experiences?.length || 0) > 0 || (profile?.educations?.length || 0) > 0), href: '/profile' },
-    { label: 'Add skills', done: Boolean((profile?.skills?.length || 0) > 0), href: '/profile' },
+    {
+      label: 'Add experience or education',
+      done: Boolean((profile?.experiencesCount || 0) > 0 || (profile?.educationsCount || 0) > 0),
+      href: '/profile',
+    },
+    { label: 'Add skills', done: Boolean((profile?.skillsCount || 0) > 0), href: '/profile' },
     { label: 'Create a portfolio website', done: portfolios.length > 0, href: '/templates' },
     { label: 'Build an export-ready resume', done: resumes.length > 0, href: '/resumes' },
   ];

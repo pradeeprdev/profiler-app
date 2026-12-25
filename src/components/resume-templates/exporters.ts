@@ -1,14 +1,7 @@
-import {
-  AlignmentType,
-  BorderStyle,
-  Document,
-  Packer,
-  Paragraph,
-  TextRun,
-} from 'docx';
-import { toJpeg, toPng } from 'html-to-image';
-import { jsPDF } from 'jspdf';
+import type { Paragraph, TextRun } from 'docx';
 import { ResumeContentData } from './types';
+
+type DocxModule = typeof import('docx');
 
 function triggerDownload(href: string, filename: string): void {
   const link = document.createElement('a');
@@ -31,6 +24,7 @@ export async function downloadResumeAsPng(
   node: HTMLElement,
   fileBase: string,
 ): Promise<void> {
+  const { toPng } = await import('html-to-image');
   const dataUrl = await toPng(node, {
     pixelRatio: 2.5,
     backgroundColor: '#ffffff',
@@ -43,6 +37,7 @@ export async function downloadResumeAsJpg(
   node: HTMLElement,
   fileBase: string,
 ): Promise<void> {
+  const { toJpeg } = await import('html-to-image');
   const dataUrl = await toJpeg(node, {
     pixelRatio: 2.5,
     quality: 0.96,
@@ -56,6 +51,10 @@ export async function downloadResumeAsPdf(
   node: HTMLElement,
   fileBase: string,
 ): Promise<void> {
+  const [{ toPng }, { jsPDF }] = await Promise.all([
+    import('html-to-image'),
+    import('jspdf'),
+  ]);
   const imgData = await toPng(node, {
     pixelRatio: 2.5,
     backgroundColor: '#ffffff',
@@ -99,36 +98,36 @@ export async function downloadResumeAsPdf(
   pdf.save(`${fileBase}.pdf`);
 }
 
-function richTextRuns(text: string, size = 20): TextRun[] {
+function richTextRuns(docx: DocxModule, text: string, size = 20): TextRun[] {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
   return parts
     .filter((p) => p.length > 0)
     .map((part) => {
       if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-        return new TextRun({
+        return new docx.TextRun({
           text: part.slice(2, -2),
           bold: true,
           size,
           color: '0f172a',
         });
       }
-      return new TextRun({ text: part, size, color: '334155' });
+      return new docx.TextRun({ text: part, size, color: '334155' });
     });
 }
 
-function sectionHeading(title: string): Paragraph {
-  return new Paragraph({
+function sectionHeading(docx: DocxModule, title: string): Paragraph {
+  return new docx.Paragraph({
     spacing: { before: 220, after: 80 },
     border: {
       bottom: {
         color: 'cbd5e1',
         space: 3,
-        style: BorderStyle.SINGLE,
+        style: docx.BorderStyle.SINGLE,
         size: 6,
       },
     },
     children: [
-      new TextRun({
+      new docx.TextRun({
         text: title.toUpperCase(),
         bold: true,
         size: 20,
@@ -142,6 +141,8 @@ export async function downloadResumeAsDocx(
   content: ResumeContentData,
   fileBase: string,
 ): Promise<void> {
+  const docx = await import('docx');
+  const { AlignmentType, Document, Packer, Paragraph, TextRun } = docx;
   const children: Paragraph[] = [];
 
   children.push(
@@ -203,17 +204,17 @@ export async function downloadResumeAsDocx(
   }
 
   if (content.summary) {
-    children.push(sectionHeading('Executive Summary'));
+    children.push(sectionHeading(docx, 'Executive Summary'));
     children.push(
       new Paragraph({
         spacing: { after: 100 },
-        children: richTextRuns(content.summary, 20),
+        children: richTextRuns(docx, content.summary, 20),
       }),
     );
   }
 
   if (content.skillGroups?.length) {
-    children.push(sectionHeading('Technical & Practice Skills'));
+    children.push(sectionHeading(docx, 'Technical & Practice Skills'));
     for (const grp of content.skillGroups) {
       children.push(
         new Paragraph({
@@ -235,7 +236,7 @@ export async function downloadResumeAsDocx(
       );
     }
   } else if (content.coreCompetencies?.length) {
-    children.push(sectionHeading('Core Skills'));
+    children.push(sectionHeading(docx, 'Core Skills'));
     children.push(
       new Paragraph({
         spacing: { after: 80 },
@@ -251,7 +252,7 @@ export async function downloadResumeAsDocx(
   }
 
   if (content.experiences?.length) {
-    children.push(sectionHeading('Experience'));
+    children.push(sectionHeading(docx, 'Experience'));
     for (const exp of content.experiences) {
       const meta = [exp.period, exp.location].filter(Boolean).join(' | ');
       children.push(
@@ -287,7 +288,7 @@ export async function downloadResumeAsDocx(
           new Paragraph({
             bullet: { level: 0 },
             spacing: { after: 35 },
-            children: richTextRuns(h, 19),
+            children: richTextRuns(docx, h, 19),
           }),
         );
       }
@@ -295,7 +296,7 @@ export async function downloadResumeAsDocx(
   }
 
   if (content.engagements?.length) {
-    children.push(sectionHeading('Selected Projects & Mandates'));
+    children.push(sectionHeading(docx, 'Selected Projects & Mandates'));
     for (const proj of content.engagements) {
       const meta = [proj.period, proj.linkUrl].filter(Boolean).join(' | ');
       children.push(
@@ -337,7 +338,7 @@ export async function downloadResumeAsDocx(
           new Paragraph({
             bullet: { level: 0 },
             spacing: { after: 35 },
-            children: richTextRuns(b, 19),
+            children: richTextRuns(docx, b, 19),
           }),
         );
       }
@@ -345,7 +346,7 @@ export async function downloadResumeAsDocx(
   }
 
   if (content.educations?.length) {
-    children.push(sectionHeading('Education'));
+    children.push(sectionHeading(docx, 'Education'));
     for (const ed of content.educations) {
       children.push(
         new Paragraph({
@@ -374,7 +375,7 @@ export async function downloadResumeAsDocx(
   }
 
   if (content.certifications?.length) {
-    children.push(sectionHeading('Certifications & Licenses'));
+    children.push(sectionHeading(docx, 'Certifications & Licenses'));
     for (const c of content.certifications) {
       children.push(
         new Paragraph({
@@ -387,7 +388,7 @@ export async function downloadResumeAsDocx(
   }
 
   if (content.softSkills?.length) {
-    children.push(sectionHeading('Soft Skills'));
+    children.push(sectionHeading(docx, 'Soft Skills'));
     children.push(
       new Paragraph({
         children: [

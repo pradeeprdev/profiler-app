@@ -6,6 +6,7 @@ import {
   clearUserSession,
   fetchCurrentUser,
   getUserSession,
+  isSessionRecentlyVerified,
 } from '../lib/api';
 import { AppScope, AuthenticatedUser, isAdminRole } from '../shared/types';
 import { PageLoader } from '../shared/ui';
@@ -43,7 +44,10 @@ export function UserAuthGuard({
       return;
     }
     setUser(session.user);
-    void refreshUser();
+    // Avoid duplicate /auth/me calls across immediate login -> dashboard or rapid tab navigation
+    if (!isSessionRecentlyVerified(60_000)) {
+      void refreshUser();
+    }
   }, [router, refreshUser]);
 
   if (!user) {

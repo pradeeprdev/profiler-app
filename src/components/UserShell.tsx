@@ -21,6 +21,21 @@ const USER_NAV: Array<{ href: string; label: string }> = [
   { href: '/settings', label: 'Security & Activity' },
 ];
 
+const PRODUCTIVITY_NAV: Array<{ href: string; label: string; exact?: boolean }> = [
+  { href: '/productivity', label: 'Overview', exact: true },
+  { href: '/productivity/my-day', label: 'My Day' },
+  { href: '/productivity/inbox', label: 'Inbox' },
+  { href: '/productivity/tasks', label: 'Tasks' },
+  { href: '/productivity/calendar', label: 'Calendar' },
+  { href: '/productivity/goals', label: 'Goals' },
+  { href: '/productivity/projects', label: 'Projects' },
+  { href: '/productivity/domains', label: 'Domains' },
+  { href: '/productivity/habits', label: 'Habits' },
+  { href: '/productivity/reviews', label: 'Reviews' },
+  { href: '/productivity/analytics', label: 'Analytics' },
+  { href: '/productivity/settings', label: 'Settings' },
+];
+
 export function UserShell({
   user,
   children,
@@ -32,6 +47,7 @@ export function UserShell({
   const router = useRouter();
   const { theme, setTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [prodExpanded, setProdExpanded] = useState(true);
 
   async function handleLogout() {
     await apiFetch('/auth/logout', { method: 'POST', body: '{}' }).catch(
@@ -74,29 +90,72 @@ export function UserShell({
 
         <nav
           className={cn(
-            'flex-col gap-0.5',
+            'flex-col gap-3 overflow-y-auto',
             mobileOpen ? 'flex' : 'hidden md:flex',
           )}
         >
-          {USER_NAV.map((item) => {
-            const active =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={cn(
-                  'rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors',
-                  active
-                    ? 'bg-slate-100 text-slate-900 dark:bg-zinc-800 dark:text-white'
-                    : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-100',
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+          <div>
+            <button
+              type="button"
+              onClick={() => setProdExpanded((v) => !v)}
+              className="w-full flex items-center justify-between px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 hover:text-slate-600 dark:text-zinc-500 dark:hover:text-zinc-300"
+            >
+              <span>Productivity OS</span>
+              <span>{prodExpanded ? '−' : '+'}</span>
+            </button>
+            {prodExpanded ? (
+              <div className="mt-1 flex flex-col gap-0.5">
+                {PRODUCTIVITY_NAV.map((item) => {
+                  const active = item.exact
+                    ? pathname === item.href
+                    : pathname === item.href ||
+                      pathname.startsWith(`${item.href}/`);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        'rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors',
+                        active
+                          ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
+                          : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-100',
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            ) : null}
+          </div>
+
+          <div>
+            <div className="px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+              Identity & Network
+            </div>
+            <div className="mt-1 flex flex-col gap-0.5">
+              {USER_NAV.map((item) => {
+                const active =
+                  pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={cn(
+                      'rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors',
+                      active
+                        ? 'bg-slate-100 text-slate-900 dark:bg-zinc-800 dark:text-white'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 dark:text-zinc-400 dark:hover:bg-zinc-800/50 dark:hover:text-zinc-100',
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
         </nav>
 
         <div
